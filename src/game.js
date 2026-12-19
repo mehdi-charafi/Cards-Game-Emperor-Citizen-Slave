@@ -30,7 +30,7 @@ if (PlayerCard === BotCard) {
    return "equal";
 }
 
-export function distripution(card, botCard) {
+export function distripution() {
    
    let playerSpace = document.querySelector("#playercards")
        let botSpace = document.querySelector("#botcards")
@@ -94,19 +94,19 @@ let botCard = botCards.find(c => c.getAttribute("data-card") == botCardType && !
       }
 
       
-      if(gameState.playerHand.length == 0) {
+      if(result == "vectory" || result == "defeat") {
          if(gameState.round == 3 || gameState.round == 6 || gameState.round == 9) {
             gameState.group += 1
          }
          if(gameState.round == 12) {
             let result = ""
-         if(gameState.playerScore > gameState.botScore)result="Vectory"
-         else if (gameState.playerScore < gameState.botScore)result="Defeat"
-         else result = "Tie"
-         showGameOver(result)
-         resetGameState()
-         return
-      }
+            if(gameState.playerScore > gameState.botScore)result="Vectory"
+            else if (gameState.playerScore < gameState.botScore)result="Defeat"
+            else result = "Tie"
+            showGameOver(result)
+            resetGameState()
+            return
+         }
          gameState.round += 1
          staticsRender()
          distripution()

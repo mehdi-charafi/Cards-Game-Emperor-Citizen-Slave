@@ -71,7 +71,7 @@ form.addEventListener("submit", (event) => {
         submitMessage.textContent = ""
         return
     } 
-    if(nicknameValidation(inputValue)) {
+    if(isValid) {
         if(selectedIcon == "") {
             submitMessage.textContent = "Choose a profile icon"
             submitMessage.style.color = "red"
